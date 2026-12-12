@@ -53,7 +53,26 @@ const game = {
 window.Xiaoyao = game;
 
 const coarsePointer = !!window.matchMedia?.('(pointer: coarse)').matches;
-let maxDpr = Number(params.get('dpr')) || (coarsePointer ? 1.35 : 1.5);
+// Resolution policy. A fixed device-pixel-ratio cap is what made phones soft: a 3x panel rendering
+// at 1.35 is stretched 2.2x with a bilinear filter before it ever reaches the glass. Phones are
+// fill-rate bound rather than resolution bound, so budget the fragments instead: a small screen can
+// then afford a far higher ratio than a large one for the same cost.
+const dprOverride = Number(params.get('dpr'));
+const pixelBudget = coarsePointer ? 2.35e6 : 4.9e6;
+function basePixelRatio(w, h) {
+  const native = window.devicePixelRatio || 1;
+  const cap = coarsePointer ? 2.4 : 1.75;
+  const fit = Math.sqrt(pixelBudget / Math.max(1, w * h));
+  return Math.max(1, Math.min(native, cap, fit));
+}
+// On a phone the lens look works against the picture: motion blur and chromatic fringe both read as
+// "out of focus" on a 6-inch panel, and the vignette eats what little edge contrast there is.
+if (coarsePointer) {
+  pipeline.params.blur = 0.45;
+  pipeline.params.fringe = 0.0003;
+  pipeline.params.vignette = 0.14;
+  pipeline.params.rays = 0.32;
+}
 function applyFov() {
   // hold the horizontal field of view on very wide screens instead of letting it balloon
   const baseV = game.fov, hLimit = 122;
@@ -64,10 +83,14 @@ function applyFov() {
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   if (!w || !h) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+  const dpr = dprOverride || basePixelRatio(w, h);
   renderer.setPixelRatio(dpr);
   renderer.setSize(w, h, false);
   pipeline.setSize(w, h, dpr);
+  // The buffer is almost always smaller than the panel; sharpen in proportion to how far it is
+  // stretched, so the upscale stops reading as a soft focus.
+  pipeline.setSharpen((window.devicePixelRatio || 1) / (dpr * pipeline.scale));
+  game.dpr = dpr;
   camera.aspect = w / h;
   applyFov();
 }
@@ -227,9 +250,10 @@ function start() {
 // ---------------------------------------------------------------------------------- loop
 let last = 0;
 // Adaptive resolution: if the machine cannot hold the frame rate, render fewer pixels rather than
-// drop frames; climb back when there is headroom. Steps are coarse and rare (each one reallocates).
-const SCALES = [1, 0.85, 0.72, 0.6, 0.5];
-const auto = { i: 0, acc: 0, n: 0, hold: 3, good: 0, on: !params.has('noscale') && !params.has('debug') };
+// drop frames; climb back when there is headroom. Steps are fine enough that a drop is a nudge
+// rather than a visible jolt, and a weak phone settles within a couple of seconds of play.
+const SCALES = [1, 0.88, 0.78, 0.68, 0.58, 0.5];
+const auto = { i: 0, acc: 0, n: 0, hold: coarsePointer ? 1 : 3, good: 0, on: !params.has('noscale') && !params.has('debug') };
 function autoScale(rawDt) {
   if (!auto.on || rawDt > 0.25) return;          // ignore hitches (tab switches, loading)
   auto.acc += rawDt; auto.n++;
@@ -514,6 +538,7 @@ game.shot = async (name = 'shot', w = 1920, h = 1080, steps = 2, dt = 1 / 60) =>
     renderer.setPixelRatio(1);
     renderer.setSize(w, h, false);
     pipeline.setSize(w, h, 1);
+    pipeline.setSharpen(1);            // 1:1 capture: the upscale compensation would be wrong here
     camera.aspect = w / h;
     applyFov();
     for (let i = 0; i < steps; i++) {

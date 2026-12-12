@@ -80,7 +80,7 @@ export class Pipeline {
       tColor: { value: null }, tBloom: { value: null }, tRays: { value: null },
       uExposure: { value: 1 }, uBloom: { value: 0.08 }, uDistort: { value: 0.1 }, uFringe: { value: 0.002 }, uVignette: { value: 0.3 },
       uRays: { value: 0.5 }, uSunColor: U.uSunColor, uSat: { value: 1.1 }, uContrast: { value: 1.05 }, uRes: { value: this.size }, uTime: U.uTime,
-      uSpeed: { value: 0 }, uFade: { value: 1 },
+      uSpeed: { value: 0 }, uFade: { value: 1 }, uSharp: { value: 0 },
     });
     this.fade = 1;
   }
@@ -112,6 +112,17 @@ export class Pipeline {
     this.raysRT = new THREE.WebGLRenderTarget(W >> 1, H >> 1, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.uDepth.value = depth;
     this.uScene.value = this.sceneRT.texture;
+  }
+
+  /**
+   * up = panel pixels per rendered pixel along one axis (devicePixelRatio / bufferPixelRatio).
+   * Anything above 1 means the frame is being stretched onto a denser screen, which the bilinear
+   * upscaler turns into soft focus; the final pass compensates with a luma-only unsharp.
+   */
+  setSharpen(up) {
+    this.upscale = up;
+    const k = Math.min(1, Math.max(0, (up - 1.02) / 1.1));
+    this.finalMat.uniforms.uSharp.value = 0.5 * Math.pow(k, 0.6);
   }
 
   dispose() {
@@ -343,10 +354,11 @@ varying vec2 vUv;
 uniform sampler2D tColor;
 uniform sampler2D tBloom;
 uniform sampler2D tRays;
-uniform float uExposure, uBloom, uDistort, uFringe, uVignette, uRays, uSat, uContrast, uSpeed, uFade;
+uniform float uExposure, uBloom, uDistort, uFringe, uVignette, uRays, uSat, uContrast, uSpeed, uFade, uSharp;
 uniform vec3 uSunColor;
 uniform vec2 uRes;
 uniform float uTime;
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 ${TONEMAP}
 float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
 vec2 lens(vec2 uv, float k){
@@ -369,6 +381,21 @@ void main(){
   col.g = texture(tColor, uv).g;
   col.b = texture(tColor, lens(vUv - dir, k)).b;
   if (any(isnan(col)) || any(isinf(col))) col = vec3(0.0);
+  // Detail restore for the upscale (see Pipeline.setSharpen). Luma only — chroma is left untouched,
+  // so the sharpen never draws coloured edges around the mountains.
+  if (uSharp > 0.001){
+    vec2 tx = 1.0 / uRes;
+    vec3 nb = texture(tColor, clamp(uv + vec2(tx.x, 0.0), 0.001, 0.999)).rgb
+            + texture(tColor, clamp(uv - vec2(tx.x, 0.0), 0.001, 0.999)).rgb
+            + texture(tColor, clamp(uv + vec2(0.0, tx.y), 0.001, 0.999)).rgb
+            + texture(tColor, clamp(uv - vec2(0.0, tx.y), 0.001, 0.999)).rgb;
+    float lc = dot(max(col, vec3(0.0)), LUMA);
+    float ln = dot(max(nb * 0.25, vec3(0.0)), LUMA);
+    float lf = max(lc, 0.015);
+    // soft limit at half the local level, so noise and paper grain never turn into hard edges
+    float d = clamp(lc - ln, -0.5 * lf, 0.5 * lf);
+    col *= 1.0 + (d / lf) * uSharp;
+  }
   vec3 bloom = texture(tBloom, uv).rgb;
   col += bloom * uBloom;
   col += texture(tRays, uv).rgb * uRays * uSunColor * 0.085;
