@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#e9e5d8">
+<title>御剑逍遥 · 云水卷</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%239c4437'/%3E%3Cpath d='M35 8L28 39L18 48M28 39L39 44M28 39L24 56' fill='none' stroke='%23eee8d6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="./src/ui/style.css">
+<link rel="stylesheet" href="./src/ui/journal.css">
+<link rel="stylesheet" href="./src/ui/touch.css">
+<script src="./src/core/gz-fetch.js"></script>
+<link rel="modulepreload" href="./src/main.js">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/pkg/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="rotate-hint">
+  <div>请将手机横过来游玩</div>
+  <button id="rotate-skip" type="button">继续游戏</button>
+</div>
+<script>
+  const rotateHint = document.getElementById('rotate-hint');
+  const rotateSkip = document.getElementById('rotate-skip');
+  function refreshRotateHint() {
+    const landscape = window.innerWidth > window.innerHeight;
+    rotateHint.style.display = landscape ? 'none' : 'flex';
+  }
+  refreshRotateHint();
+  window.addEventListener('resize', refreshRotateHint);
+  window.addEventListener('orientationchange', refreshRotateHint);
+  rotateSkip.addEventListener('click', () => { rotateHint.style.display = 'none'; });
+</script>
+
+<div id="hud" hidden>
+  <div class="hud-tl">
+    <div class="seeds"><span class="seeds-icon"></span><span class="seeds-label">剑意</span><span id="seedCount">0</span><span class="seeds-of">/ <span id="seedTotal">0</span></span>
+      <span class="compass" id="compass" title="最近的剑意"><svg viewBox="-12 -12 24 24" width="22" height="22"><path d="M0 -9 L5 6 L0 3 L-5 6 Z" fill="currentColor"/></svg><span id="seedDist"></span></span>
+    </div>
+    <div class="place" id="place"></div>
+  </div>
+  <div class="hud-bl">
+    <div class="gust"><div class="gust-fill" id="gustFill"></div></div>
+    <div class="gust-label">剑气</div>
+    <div class="trick" id="trick" hidden><kbd>Q</kbd>剑翻滚</div>
+  </div>
+  <div class="hud-br"><span id="speed">0</span><small>里/时</small></div>
+  <div class="hud-tr" id="job" hidden>
+    <div class="job-kicker"><span class="job-icon"></span>侠义帖送往</div>
+    <div class="job-name"><span id="jobName"></span><span class="job-spot" id="jobSpot"></span></div>
+    <div class="job-meta"><span class="compass" id="jobCompass" title="侠义帖的目的地"><svg viewBox="-12 -12 24 24" width="22" height="22"><path d="M0 -9 L5 6 L0 3 L-5 6 Z" fill="currentColor"/></svg><span id="jobDist"></span></span><span class="job-count"><span id="jobCount">0</span> 次义举</span></div>
+  </div>
+  <div class="prompt" id="prompt"></div>
+  <div class="card" id="card"><div class="card-kicker" id="cardKicker"></div><div class="card-name" id="cardName"></div><div class="card-sub" id="cardSub"></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<div id="title">
+  <div class="title-art" aria-hidden="true"></div>
+  <div class="title-grain" aria-hidden="true"></div>
+  <div class="title-inner">
+    <p class="kicker">逍遥游 · 云水卷</p>
+    <div class="title-lockup"><h1>御剑逍遥</h1><span class="title-seal">云水<br>长卷</span></div>
+    <p class="title-poem">一剑破云去，山河入梦来</p>
+    <div class="bar"><div class="bar-fill" id="loadFill"></div></div>
+    <p class="status" id="loadStatus">风起于青萍之末…</p>
+    <div class="title-actions">
+      <button id="start" hidden>入 江 湖</button>
+      <button id="fullscreen" type="button">全屏</button>
+    </div>
+    <div class="keys" id="keys" hidden>
+      <div><kbd>W</kbd><kbd>S</kbd> 俯冲 · 攀升</div>
+      <div><kbd>A</kbd><kbd>D</kbd> 转向</div>
+      <div><kbd>Shift</kbd> 催动剑气</div>
+      <div><kbd>Space</kbd> 缓速 · 降落</div>
+      <div><kbd>鼠标</kbd> 控制方向 · <kbd>C</kbd> 切换视角 · <kbd>I</kbd> 反转俯仰</div>
+      <div><kbd>P</kbd> 隐藏界面 · <kbd>M</kbd> 静音 · <kbd>J</kbd> 侠客手札</div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+:root {
+  --ink: #f1eddf;
+  --ink-dark: #20302e;
+  --ink-soft: #53635c;
+  --paper: #eee9da;
+  --petal: #91b5a6;
+  --gold: #c5a66a;
+  --jade: #426f68;
+  --cinnabar: #a44537;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --brush: "Ma Shan Zheng", "STKaiti", "KaiTi", var(--serif);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: #172524; overflow: hidden; overscroll-behavior: none; }
+body { font-family: "Noto Sans SC", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+body.in-game { touch-action: none; }
+#view { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; outline: none; touch-action: none; }
+#title { touch-action: manipulation; }
+button { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- title: a xuan-paper scroll opening over the live world ---------- */
+#title {
+  position: fixed; inset: 0; overflow: hidden; color: var(--ink-dark);
+  background: #e9e5d8; transition: opacity 1.35s ease, visibility 1.35s; z-index: 5;
+}
+.title-art {
+  position: absolute; inset: 0; pointer-events: none;
+  background: url("../../assets/ui/title-ink.jpg") center center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.12) 0%, #000 43%, #000 100%);
+  mask-image: linear-gradient(90deg, rgba(0,0,0,0.12) 0%, #000 43%, #000 100%);
+  transition: opacity 1.2s ease, transform 8s ease;
+}
+.title-grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.22; mix-blend-mode: multiply;
+  background-image: repeating-linear-gradient(7deg, transparent 0 3px, rgba(52,61,48,0.025) 3px 4px), repeating-linear-gradient(93deg, transparent 0 5px, rgba(255,255,255,0.10) 5px 6px);
+}
+#title.loading .title-art { opacity: 0.48; }
+#title:not(.loading) .title-art { transform: scale(1.015); }
+#title.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.title-inner {
+  position: relative; z-index: 1; height: 100%; width: min(780px, 72vw); padding: 7vh 5.5vw 5vh;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left;
+}
+.kicker { margin: 0 0 2.2vh; color: var(--jade); letter-spacing: 0.52em; font-size: 12px; font-weight: 500; }
+.kicker::before { content: ""; display: inline-block; width: 38px; height: 1px; margin: 0 16px 4px 0; background: var(--jade); opacity: 0.65; }
+.title-lockup { display: flex; align-items: center; gap: 24px; }
+h1 {
+  margin: 0 0 0 -0.06em; font-family: var(--brush); font-weight: 400;
+  font-size: clamp(70px, 9.4vw, 154px); line-height: 1.02; letter-spacing: 0.04em;
+  color: #1e2b29; text-shadow: 1px 2px 0 rgba(34,46,42,0.08);
+}
+.title-seal {
+  flex: none; margin-top: 16px; padding: 7px 7px 6px; border: 2px solid var(--cinnabar); color: var(--cinnabar);
+  font: 400 15px/1.35 var(--serif); letter-spacing: 0.18em; text-align: center; transform: rotate(-3deg); opacity: 0.9;
+}
+.title-poem { margin: 1.8vh 0 0; color: var(--ink-soft); font: 400 15px/1.8 var(--serif); letter-spacing: 0.42em; }
+.bar { width: min(300px, 52vw); height: 2px; margin: 4.2vh 0 13px; background: rgba(39,62,57,0.15); overflow: hidden; }
+.bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--jade), #86a28e 72%, var(--gold)); transition: width 0.35s ease; }
+.status { margin: 0; color: var(--ink-soft); font-size: 12px; letter-spacing: 0.16em; min-height: 1.4em; }
+.title-actions { margin-top: 4.2vh; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+#start {
+  position: relative; min-width: 174px; padding: 15px 31px 15px 35px; border: 1px solid #263d38; border-radius: 1px;
+  color: #f2eddd; background: #263d38; cursor: pointer; box-shadow: 7px 7px 0 rgba(54,75,65,0.10);
+  font: 500 15px "Noto Serif SC", serif; letter-spacing: 0.30em; transition: transform 0.18s ease, background 0.18s, box-shadow 0.18s;
+}
+#start::before { content: ""; position: absolute; left: -4px; top: 7px; bottom: 7px; width: 3px; background: var(--cinnabar); }
+#start:hover { transform: translate(-2px,-2px); background: #31534b; box-shadow: 10px 10px 0 rgba(54,75,65,0.12); }
+#fullscreen {
+  padding: 13px 20px; border: 1px solid rgba(38,61,56,0.38); border-radius: 1px;
+  background: rgba(238,233,218,0.36); color: var(--ink-dark); cursor: pointer;
+  font: 500 12px "Noto Sans SC", sans-serif; letter-spacing: 0.24em; transition: background 0.18s;
+}
+#fullscreen:hover { background: rgba(255,252,240,0.68); }
+.keys { margin-top: 4.2vh; display: flex; gap: 10px 22px; flex-wrap: wrap; max-width: 690px; color: #3f514c; font-size: 11px; line-height: 1.8; opacity: 0.88; }
+kbd {
+  display: inline-block; min-width: 23px; padding: 2px 6px; margin-right: 4px; text-align: center;
+  font: 500 10px "Noto Sans SC", sans-serif; letter-spacing: 0.04em; color: inherit;
+  border: 1px solid rgba(57,77,70,0.38); border-radius: 2px; background: rgba(255,255,255,0.16); box-shadow: none;
+}
+
+/* ---------- HUD: ink on translucent dark washes, gold used only as a guide ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 3; transition: opacity 0.6s ease; text-shadow: 0 1px 8px rgba(6,17,16,0.52); }
+#hud.quiet { opacity: 0; }
+.hud-tl {
+  position: absolute; left: 26px; top: 24px; min-width: 176px; padding: 13px 17px 12px 19px;
+  background: linear-gradient(100deg, rgba(19,34,32,0.78), rgba(19,34,32,0.36) 78%, transparent);
+  border-left: 2px solid rgba(197,166,106,0.82);
+}
+.seeds { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); font-size: 30px; }
+.seeds-label { margin-right: 2px; font: 500 12px "Noto Sans SC", sans-serif; letter-spacing: 0.30em; opacity: 0.88; }
+.seeds-of { font: 400 14px "Noto Sans SC", sans-serif; opacity: 0.65; }
+.seeds-icon { position: relative; width: 4px; height: 21px; margin: 0 7px 0 2px; background: linear-gradient(90deg,#e9eee4,#9fc1b4 60%,#527e74); align-self: center; transform: rotate(38deg); box-shadow: 0 0 10px rgba(168,204,185,0.45); }
+.seeds-icon::after { content: ""; position: absolute; left: -5px; bottom: 3px; width: 14px; height: 2px; background: var(--gold); }
+.place { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(226,219,191,0.20); font: 400 13px var(--serif); letter-spacing: 0.42em; opacity: 0; transition: opacity 1.2s ease; }
+.place.show { opacity: 0.90; }
+.hud-bl { position: absolute; left: 28px; bottom: 28px; width: 182px; padding: 10px 13px; background: rgba(19,34,32,0.42); border-bottom: 1px solid rgba(197,166,106,0.50); }
+.gust { height: 3px; background: rgba(238,233,216,0.20); overflow: hidden; }
+.gust-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#b8cabd,#e5d8ac); }
+.gust-label { margin-top: 7px; font-size: 10px; letter-spacing: 0.42em; opacity: 0.75; }
+.hud-br { position: absolute; right: 29px; bottom: 24px; padding: 9px 12px; font: 400 42px/1 var(--serif); background: rgba(19,34,32,0.34); }
+.hud-br small { font: 500 10px "Noto Sans SC", sans-serif; letter-spacing: 0.24em; margin-left: 8px; opacity: 0.68; }
+.toast { position: absolute; left: 50%; top: 13%; transform: translateX(-50%); font: 400 clamp(25px,2.8vw,42px)/1.3 var(--brush); letter-spacing: 0.12em; opacity: 0; transition: opacity 0.85s ease; white-space: nowrap; }
+.toast::after { content: ""; display: block; width: 46%; height: 1px; margin: 12px auto 0; background: linear-gradient(90deg,transparent,var(--gold),transparent); }
+.toast.show { opacity: 0.96; }
+.compass { display: inline-flex; align-items: center; gap: 6px; margin-left: 14px; font: 500 11px "Noto Sans SC", sans-serif; letter-spacing: 0.10em; opacity: 0.82; }
+.compass svg { color: var(--gold); filter: drop-shadow(0 0 5px rgba(197,166,106,0.45)); transition: transform 0.12s linear; }
+
+/* ---------- errands, landing and sword-roll ---------- */
+.hud-tr { position: absolute; right: 27px; top: 24px; max-width: 340px; padding: 13px 17px 13px 22px; text-align: right; background: linear-gradient(260deg,rgba(19,34,32,0.78),rgba(19,34,32,0.34) 82%,transparent); border-right: 2px solid rgba(164,69,55,0.88); }
+.job-kicker { font-size: 10px; letter-spacing: 0.34em; opacity: 0.76; }
+.job-icon { position: relative; display: inline-block; width: 14px; height: 17px; margin-right: 9px; border: 1px solid var(--gold); vertical-align: -4px; background: #d7cba9; box-shadow: inset 0 0 0 2px rgba(49,66,55,0.18); }
+.job-icon::after { content: ""; position: absolute; right: -4px; bottom: -3px; width: 6px; height: 6px; background: var(--cinnabar); }
+.job-name { margin-top: 5px; font: 400 27px/1.18 var(--serif); letter-spacing: 0.06em; }
+.job-spot { font: 400 11px "Noto Sans SC", sans-serif; letter-spacing: 0.10em; opacity: 0.70; }
+.job-meta { margin-top: 7px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; font: 500 11px "Noto Sans SC", sans-serif; }
+.job-meta .compass { margin-left: 0; }
+.job-count { opacity: 0.68; }
+#job.fresh .job-name { animation: job-fresh 1.8s ease; }
+@keyframes job-fresh { 0% { opacity: 0; transform: translateY(8px); color: var(--gold); } 35% { opacity: 1; color: var(--gold); } 100% { transform: none; color: var(--ink); } }
+.prompt { position: absolute; left: 50%; bottom: 8%; transform: translate(-50%,8px); display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 10px 17px; color: var(--ink); background: rgba(19,34,32,0.60); border-bottom: 1px solid rgba(197,166,106,0.52); font: 500 12px "Noto Sans SC",sans-serif; letter-spacing: 0.18em; opacity: 0; transition: opacity 0.4s,transform 0.4s; }
+.prompt.show { opacity: 0.97; transform: translate(-50%,0); }
+.prompt kbd { margin-right: 0; padding: 3px 9px; font-size: 11px; border-color: rgba(238,233,216,0.48); }
+.prompt .x2 { margin: 0 2px 0 -3px; color: var(--gold); }
+.prompt em { margin-left: 8px; font: 400 20px/1 var(--serif); letter-spacing: 0.08em; }
+.prompt small { margin-left: 14px; font-size: 10px; opacity: 0.66; }
+.card { position: absolute; left: 50%; top: 20%; transform: translate(-50%,12px); min-width: min(470px,82vw); padding: 22px 38px 24px; text-align: center; white-space: nowrap; color: var(--ink-dark); background: linear-gradient(105deg,rgba(238,233,218,0.93),rgba(238,233,218,0.82)); border-top: 1px solid rgba(47,68,60,0.32); border-bottom: 1px solid rgba(47,68,60,0.32); box-shadow: 0 18px 70px rgba(10,25,22,0.18); text-shadow: none; opacity: 0; transition: opacity 0.75s,transform 0.9s cubic-bezier(0.2,0.9,0.2,1); }
+.card.show { opacity: 1; transform: translate(-50%,0); }
+.card-kicker { font-size: 11px; letter-spacing: 0.42em; color: var(--cinnabar); }
+.card-name { margin-top: 8px; font: 400 clamp(34px,4.2vw,60px)/1.08 var(--brush); letter-spacing: 0.08em; }
+.card-name::after { content: ""; display: block; width: 76px; height: 1px; margin: 14px auto 0; background: linear-gradient(90deg,transparent,#8f865f,transparent); }
+.card-sub { margin-top: 12px; font-size: 11px; letter-spacing: 0.14em; color: var(--ink-soft); }
+.trick { margin-top: 10px; font-size: 10px; letter-spacing: 0.30em; opacity: 0.78; transition: opacity 0.3s; }
+.trick kbd { min-width: 20px; margin-right: 8px; border-color: rgba(238,233,216,0.48); }
+.trick.cool { opacity: 0.3; }
+
+@media (max-width: 820px) {
+  .title-inner { width: 88vw; padding-left: 7vw; }
+  .title-art { opacity: 0.62; -webkit-mask-image: linear-gradient(90deg,rgba(0,0,0,0.25),#000); mask-image: linear-gradient(90deg,rgba(0,0,0,0.25),#000); }
+  .title-poem { letter-spacing: 0.25em; }
+  .hud-tr { max-width: 270px; }
+  .job-name { font-size: 22px; }
+}
+@media (max-height: 650px) {
+  .title-inner { padding-top: 4vh; padding-bottom: 3vh; }
+  .kicker { margin-bottom: 1vh; }
+  h1 { font-size: clamp(58px,12vh,98px); }
+  .title-poem { margin-top: 1vh; }
+  .title-actions,.keys { margin-top: 2.4vh; }
+  .bar { margin-top: 2.6vh; }
+}
+@media (pointer: coarse) {
+  .title-inner { padding-left: max(5.5vw,env(safe-area-inset-left)); padding-right: max(5.5vw,env(safe-area-inset-right)); }
+  #start,#fullscreen { min-height: 48px; }
+  .keys { max-width: 76vw; font-size: 12px; }
+}
+@media (max-height: 430px) and (orientation: landscape) {
+  .title-inner { width: 76vw; padding-top: 3vh; padding-bottom: 2vh; }
+  .title-lockup { gap: 16px; }
+  .title-seal { margin-top: 5px; }
+  .title-actions { margin-top: 2vh; }
+  .keys { margin-top: 1.8vh; line-height: 1.6; }
+}
