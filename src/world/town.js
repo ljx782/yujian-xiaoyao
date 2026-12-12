@@ -8,12 +8,12 @@
 // It also answers two questions for the rest of the game: where the rider can land (pads), and how
 // high the roofs are at a point (heightAt), which is what the sword collides with.
 import * as THREE from 'three';
-import { U, shared } from '../core/ctx.js';
-import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, WIND, SHADOW, TOWN_SHADOW } from '../shaders/common.js';
-import { SKY_UNIFORMS } from './sky.js';
-import { materialArrays, loadImage, dataTex } from './terrain.js';
-import { SPR } from '../fx/particles.js';
-import { waveHeight } from './water.js';
+import { U, shared } from '../core/ctx.js?v=5cea5cd9';
+import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, WIND, SHADOW, TOWN_SHADOW } from '../shaders/common.js?v=5cea5cd9';
+import { SKY_UNIFORMS } from './sky.js?v=5cea5cd9';
+import { materialArrays, loadImage, dataTex } from './terrain.js?v=5cea5cd9';
+import { SPR } from '../fx/particles.js?v=5cea5cd9';
+import { waveHeight } from './water.js?v=5cea5cd9';
 
 const NEAR = 135, MID = 560;       // metres: beyond NEAR the finest detail goes, beyond MID the middle level too
 const MAX_TOWNS = 2;               // shadow maps the world shaders can read

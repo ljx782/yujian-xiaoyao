@@ -1,8 +1,8 @@
 // Terrain: baked heightfield + CDLOD quadtree mesh + the material that paints meadow, cliff, beach.
 import * as THREE from 'three';
-import { U, World, shared } from '../core/ctx.js';
-import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, MEADOW, SHADOW, STRIP, TOWN_SHADOW, TOWN_MASK } from '../shaders/common.js';
-import { SKY_UNIFORMS } from './sky.js';
+import { U, World, shared } from '../core/ctx.js?v=5cea5cd9';
+import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, MEADOW, SHADOW, STRIP, TOWN_SHADOW, TOWN_MASK } from '../shaders/common.js?v=5cea5cd9';
+import { SKY_UNIFORMS } from './sky.js?v=5cea5cd9';
 
 // CDLOD. For seams to stay closed, level L may only begin morphing beyond the farthest point any
 // level L-1 node can reach: RANGE + LEAF * 2 * sqrt(2) <= 2 * MORPH0 * RANGE. With these numbers

@@ -3,9 +3,9 @@
 // shadows they throw on the ground). Each prop is also a stack of discs the sword can bump into.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { shared } from '../core/ctx.js';
-import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, WIND, SHADOW } from '../shaders/common.js';
-import { SKY_UNIFORMS } from './sky.js';
+import { shared } from '../core/ctx.js?v=5cea5cd9';
+import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, WIND, SHADOW } from '../shaders/common.js?v=5cea5cd9';
+import { SKY_UNIFORMS } from './sky.js?v=5cea5cd9';
 
 const CELL = 48;
 

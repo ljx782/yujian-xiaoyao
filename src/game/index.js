@@ -7,12 +7,12 @@
 //
 // main.js makes one of these and calls update() once a step, before the flight model moves.
 // Debug hooks (on the game object, window.Xiaoyao): land(padId?), takeoff(), kickflip(), padsNear().
-import { buildPadTest } from './padtest.js';
-import { Beacons } from './beacons.js';
-import { Landing, LAND } from './landing.js';
-import { Courier } from './courier.js';
-import { Kickflip } from './tricks.js';
-import { Hud } from './hud.js';
+import { buildPadTest } from './padtest.js?v=5cea5cd9';
+import { Beacons } from './beacons.js?v=5cea5cd9';
+import { Landing, LAND } from './landing.js?v=5cea5cd9';
+import { Courier } from './courier.js?v=5cea5cd9';
+import { Kickflip } from './tricks.js?v=5cea5cd9';
+import { Hud } from './hud.js?v=5cea5cd9';
 
 /** Namespaced local storage; the previous namespace is imported once, then removed. */
 class Store {

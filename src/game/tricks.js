@@ -2,7 +2,7 @@
 // Nothing about the flight changes - it is all in how she is drawn (rider.seat), so the camera
 // stays level and the cushion under the sword never knows - plus a spiral of sparks and petals
 // thrown off the turning sword, a rush of air, and a little gust for the nerve of it.
-import { mote, streak, GOLD, PETAL, PALE } from './sparks.js';
+import { mote, streak, GOLD, PETAL, PALE } from './sparks.js?v=5cea5cd9';
 
 export const FLIP = {
   SEEDS: 10,        // wind seeds to catch before the trick is hers

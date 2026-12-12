@@ -5,7 +5,7 @@
 // stands much taller, wears a marker above it, and can be seen from across the island - through
 // the haze, which dims and warms it the way it does everything else.
 import * as THREE from 'three';
-import { shared } from '../core/ctx.js';
+import { shared } from '../core/ctx.js?v=5cea5cd9';
 
 export const BEACON = {
   SHOW: 150,        // m: a pad's beacon is fully there inside this...

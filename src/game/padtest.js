@@ -6,9 +6,9 @@
 //   town.heightAt  top of whatever is built at (x, z), -1e9 where nothing is
 //   town.group     the meshes (added to the world scene by game/index.js)
 import * as THREE from 'three';
-import { shared } from '../core/ctx.js';
-import { NOISE, ATMOSPHERE, CLOUD_SHADOW, SHADOW } from '../shaders/common.js';
-import { SKY_UNIFORMS } from '../world/sky.js';
+import { shared } from '../core/ctx.js?v=5cea5cd9';
+import { NOISE, ATMOSPHERE, CLOUD_SHADOW, SHADOW } from '../shaders/common.js?v=5cea5cd9';
+import { SKY_UNIFORMS } from '../world/sky.js?v=5cea5cd9';
 
 const RAD = Math.PI / 180;
 const CELL = 0.5;

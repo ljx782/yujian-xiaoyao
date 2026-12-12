@@ -2,9 +2,9 @@
 // The bake is sliced into strips over several frames so loading never stalls, and accumulated over
 // a few jittered passes to hide the march's banding.
 import * as THREE from 'three';
-import { U, shared } from '../core/ctx.js';
-import { ATMOSPHERE } from '../shaders/common.js';
-import { SKY_UNIFORMS } from './sky.js';
+import { U, shared } from '../core/ctx.js?v=5cea5cd9';
+import { ATMOSPHERE } from '../shaders/common.js?v=5cea5cd9';
+import { SKY_UNIFORMS } from './sky.js?v=5cea5cd9';
 
 const tri = (() => {
   const g = new THREE.BufferGeometry();

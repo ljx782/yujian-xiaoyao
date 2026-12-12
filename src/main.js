@@ -1,30 +1,30 @@
 // 御剑逍遥 — boot, frame loop, game state and debug hooks.
 import * as THREE from 'three';
-import { U, World, applyEnv } from './core/ctx.js';
-import { Pipeline } from './core/pipeline.js';
-import { Terrain, makeNoiseTexture } from './world/terrain.js';
-import { Sky } from './world/sky.js';
-import { Water } from './world/water.js';
-import { CloudBaker } from './world/clouds.js';
-import { Meadow } from './world/meadow.js';
-import { Input } from './player/input.js';
-import { Flight, SPEEDS } from './player/flight.js';
-import { Rider } from './player/rider.js';
-import { ChaseCamera } from './player/camera.js';
-import { Wake } from './fx/wake.js';
-import { VortexWake } from './fx/vortex.js';
-import { Strip } from './fx/strip.js';
-import { WindFX } from './fx/windfx.js';
-import { Seeds } from './world/seeds.js';
-import { River } from './world/river.js';
-import { Props } from './world/props.js';
-import { Town } from './world/town.js';
-import { XianxiaWorld } from './world/xianxia.js';
-import { Places } from './world/places.js';
-import { Sound } from './audio/audio.js';
-import { Gameplay } from './game/index.js';
-import { far } from './game/hud.js';
-import { TouchControls } from './ui/touch.js';
+import { U, World, applyEnv } from './core/ctx.js?v=5cea5cd9';
+import { Pipeline } from './core/pipeline.js?v=5cea5cd9';
+import { Terrain, makeNoiseTexture } from './world/terrain.js?v=5cea5cd9';
+import { Sky } from './world/sky.js?v=5cea5cd9';
+import { Water } from './world/water.js?v=5cea5cd9';
+import { CloudBaker } from './world/clouds.js?v=5cea5cd9';
+import { Meadow } from './world/meadow.js?v=5cea5cd9';
+import { Input } from './player/input.js?v=5cea5cd9';
+import { Flight, SPEEDS } from './player/flight.js?v=5cea5cd9';
+import { Rider } from './player/rider.js?v=5cea5cd9';
+import { ChaseCamera } from './player/camera.js?v=5cea5cd9';
+import { Wake } from './fx/wake.js?v=5cea5cd9';
+import { VortexWake } from './fx/vortex.js?v=5cea5cd9';
+import { Strip } from './fx/strip.js?v=5cea5cd9';
+import { WindFX } from './fx/windfx.js?v=5cea5cd9';
+import { Seeds } from './world/seeds.js?v=5cea5cd9';
+import { River } from './world/river.js?v=5cea5cd9';
+import { Props } from './world/props.js?v=5cea5cd9';
+import { Town } from './world/town.js?v=5cea5cd9';
+import { XianxiaWorld } from './world/xianxia.js?v=5cea5cd9';
+import { Places } from './world/places.js?v=5cea5cd9';
+import { Sound } from './audio/audio.js?v=5cea5cd9';
+import { Gameplay } from './game/index.js?v=5cea5cd9';
+import { far } from './game/hud.js?v=5cea5cd9';
+import { TouchControls } from './ui/touch.js?v=5cea5cd9';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('view');
@@ -88,8 +88,9 @@ function resize() {
   renderer.setSize(w, h, false);
   pipeline.setSize(w, h, dpr);
   // The buffer is almost always smaller than the panel; sharpen in proportion to how far it is
-  // stretched, so the upscale stops reading as a soft focus.
-  pipeline.setSharpen((window.devicePixelRatio || 1) / (dpr * pipeline.scale));
+  // stretched, so the upscale stops reading as a soft focus. (Optional call: a stale cached
+  // pipeline.js from an older build must not take the whole boot down.)
+  pipeline.setSharpen?.((window.devicePixelRatio || 1) / (dpr * pipeline.scale));
   game.dpr = dpr;
   camera.aspect = w / h;
   applyFov();
@@ -185,7 +186,7 @@ async function boot() {
   pipeline.overlay.add(fx.group);
   // the shore: tide lines, what clings to the rocks, and the crabs. Decoration only, so it is loaded
   // on its own: if the module or its assets fail, the game goes on without it.
-  const shore = (game.shore = await import('./world/shore.js').then((m) => m.Shore.load(renderer, terrain)).catch((e) => (console.error(e), null)));
+  const shore = (game.shore = await import('./world/shore.js?v=5cea5cd9').then((m) => m.Shore.load(renderer, terrain)).catch((e) => (console.error(e), null)));
   if (shore) world.add(shore.attach({ camera, fx, water, town, overlay: pipeline.overlay }).group);
   const seeds = (game.seeds = new Seeds(terrain, terrain.meta));
   pipeline.overlay.add(seeds.group);

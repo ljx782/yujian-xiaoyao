@@ -20,10 +20,10 @@
 // Draw calls: dressing, tide lines, crabs near, crabs far. The kit of meshes is modelled by
 // tools/shore/build_shore.py (Blender) into assets/shore/.
 import * as THREE from 'three';
-import { U, World, shared } from '../core/ctx.js';
-import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, SHADOW } from '../shaders/common.js';
-import { SKY_UNIFORMS } from './sky.js';
-import { SEA_STATE } from './water.js';
+import { U, World, shared } from '../core/ctx.js?v=5cea5cd9';
+import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, SHADOW } from '../shaders/common.js?v=5cea5cd9';
+import { SKY_UNIFORMS } from './sky.js?v=5cea5cd9';
+import { SEA_STATE } from './water.js?v=5cea5cd9';
 
 // ------------------------------------------------------------------------------------ tuning
 const CELL = 24;                       // metres: one cell = one leaf node of the terrain quadtree

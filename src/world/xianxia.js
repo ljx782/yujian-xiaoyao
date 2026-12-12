@@ -4,7 +4,7 @@
 // Landing pads, collision grids, resource IDs and save data remain unchanged.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { U } from '../core/ctx.js';
+import { U } from '../core/ctx.js?v=5cea5cd9';
 
 const TAU = Math.PI * 2;
 const v3 = (p) => new THREE.Vector3(...p);

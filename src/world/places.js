@@ -25,11 +25,11 @@
 // Nothing is fetched but the two small JSON files until the rider comes within LOAD_DIST of a place.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { U, shared } from '../core/ctx.js';
-import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, WIND, SHADOW } from '../shaders/common.js';
-import { SKY_UNIFORMS } from './sky.js';
-import { KIND, SPR } from '../fx/particles.js';
-import { Journal } from '../ui/journal.js';
+import { U, shared } from '../core/ctx.js?v=5cea5cd9';
+import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, WIND, SHADOW } from '../shaders/common.js?v=5cea5cd9';
+import { SKY_UNIFORMS } from './sky.js?v=5cea5cd9';
+import { KIND, SPR } from '../fx/particles.js?v=5cea5cd9';
+import { Journal } from '../ui/journal.js?v=5cea5cd9';
 
 const SETS = ['west', 'east'];
 const LOAD_DIST = 1500;       // metres: fetch a place's models when the rider (or the eye) is this close

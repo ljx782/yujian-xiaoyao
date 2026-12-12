@@ -18,8 +18,8 @@
 // ground loses its flower tint to match (terrain.js); and the emitters lift only the petals a pass
 // is actually taking (windfx.js, through the coarse copy kept here).
 import * as THREE from 'three';
-import { U, World } from '../core/ctx.js';
-import { RIBBON_VERT, VORTEX } from './vortex.js';
+import { U, World } from '../core/ctx.js?v=5cea5cd9';
+import { RIBBON_VERT, VORTEX } from './vortex.js?v=5cea5cd9';
 
 const SIZE = 4096;         // texels across the island
 const CELL = 2;            // metres: cell of the CPU copy

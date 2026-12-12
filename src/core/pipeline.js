@@ -2,8 +2,8 @@
 //   world (HDR, MSAA, depth) -> camera motion blur -> rider + particles drawn sharp on top
 //   -> bloom pyramid -> god rays -> lens (distortion, fringe, vignette) + grade + tonemap.
 import * as THREE from 'three';
-import { U } from './ctx.js';
-import { TONEMAP } from '../shaders/common.js';
+import { U } from './ctx.js?v=5cea5cd9';
+import { TONEMAP } from '../shaders/common.js?v=5cea5cd9';
 
 const tri = (() => {
   const g = new THREE.BufferGeometry();

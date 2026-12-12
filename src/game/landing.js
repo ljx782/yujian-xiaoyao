@@ -23,9 +23,9 @@
 // The standing rider is a model of its own (rider.standing, from rider_stand.glb). Until there is
 // one she stays on the sword and sets it down on its bristles, nose in the air.
 import * as THREE from 'three';
-import { planApproach, APPROACH } from './approach.js';
-import { SPEEDS } from '../player/flight.js';
-import { puff, dustRing, twinkle, PALE } from './sparks.js';
+import { planApproach, APPROACH } from './approach.js?v=5cea5cd9';
+import { SPEEDS } from '../player/flight.js?v=5cea5cd9';
+import { puff, dustRing, twinkle, PALE } from './sparks.js?v=5cea5cd9';
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);

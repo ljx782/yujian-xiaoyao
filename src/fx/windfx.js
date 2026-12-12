@@ -3,11 +3,11 @@
 // simulated wake vortices (see vortex.js), which wind them up and carry them along. Plus ambient
 // petals on the breeze and speed streaks in the air.
 import * as THREE from 'three';
-import { U, World } from '../core/ctx.js';
-import { Flakes, Sprites, Ribbon, KIND, SPR } from './particles.js';
-import { VORTEX } from './vortex.js';
-import { stripWidth } from './strip.js';
-import { waveHeight } from '../world/water.js';
+import { U, World } from '../core/ctx.js?v=5cea5cd9';
+import { Flakes, Sprites, Ribbon, KIND, SPR } from './particles.js?v=5cea5cd9';
+import { VORTEX } from './vortex.js?v=5cea5cd9';
+import { stripWidth } from './strip.js?v=5cea5cd9';
+import { waveHeight } from '../world/water.js?v=5cea5cd9';
 
 const SURF = { NONE: 0, WATER: 1, FLOWERS: 2, GRASS: 3, ROCK: 4, SAND: 5 };
 const rand = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));

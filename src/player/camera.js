@@ -3,7 +3,7 @@
 // When she lands it hands over to a slow orbit that shows off the view, and takes over again as
 // she leaves (orbit / release).
 import * as THREE from 'three';
-import { SPEEDS } from './flight.js';
+import { SPEEDS } from './flight.js?v=5cea5cd9';
 
 const damp = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
 const dampAngle = (cur, target, rate, dt) => {

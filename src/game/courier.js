@@ -2,8 +2,8 @@
 // delivered; the next is handed over on the spot: a hop to another tower in the same town about
 // as often as a good flight to somewhere else on the island (never more than two hops running).
 // Any other pad is a rest stop. The count is kept between visits.
-import { twinkle, GOLD, PETAL } from './sparks.js';
-import { far } from './hud.js';
+import { twinkle, GOLD, PETAL } from './sparks.js?v=5cea5cd9';
+import { far } from './hud.js?v=5cea5cd9';
 
 export const COURIER = {
   GOOD: 350,        // m: a "good flight" to another place. Nearer pads are passed over while there are farther ones

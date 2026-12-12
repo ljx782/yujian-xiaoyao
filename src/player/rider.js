@@ -6,7 +6,7 @@
 //   off  - dismounted: a second model of him standing (rider_stand.glb) takes its place.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { U } from '../core/ctx.js';
+import { U } from '../core/ctx.js?v=5cea5cd9';
 
 const SCALE = 1.28;
 const SHADOW_SIZE = 1024;

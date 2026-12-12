@@ -3,9 +3,9 @@
 //   Sprites - spray, mist, dust, sand and wind streaks (soft camera-facing, velocity-stretched)
 //   Ribbon  - the trails the bristles draw in the air
 import * as THREE from 'three';
-import { U, shared } from '../core/ctx.js';
-import { NOISE, ATMOSPHERE } from '../shaders/common.js';
-import { SKY_UNIFORMS } from '../world/sky.js';
+import { U, shared } from '../core/ctx.js?v=5cea5cd9';
+import { NOISE, ATMOSPHERE } from '../shaders/common.js?v=5cea5cd9';
+import { SKY_UNIFORMS } from '../world/sky.js?v=5cea5cd9';
 
 export const KIND = { PETAL: 0, LEAF: 1, PEBBLE: 2 };
 export const SPR = { BLOB: 0, DROP: 1, PUFF: 2, STREAK: 3 };

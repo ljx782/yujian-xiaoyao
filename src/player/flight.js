@@ -7,8 +7,8 @@
 // is a cliff to slide along. flight.auto = { step(dt, time, flight) } lets something else fly the
 // sword for a while (the landing sequence); the model then only keeps the books.
 import * as THREE from 'three';
-import { World } from '../core/ctx.js';
-import { waveHeight } from '../world/water.js';
+import { World } from '../core/ctx.js?v=5cea5cd9';
+import { waveHeight } from '../world/water.js?v=5cea5cd9';
 
 const CRUISE = 33, BOOST = 62, SLOW = 13, VMIN = 8, VMAX = 92;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);

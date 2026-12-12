@@ -1,7 +1,7 @@
 // Sky: analytic clear-sky gradient + sun, with a cloud layer baked into a lat-long texture.
 import * as THREE from 'three';
-import { U, shared } from '../core/ctx.js';
-import { NOISE, ATMOSPHERE } from '../shaders/common.js';
+import { U, shared } from '../core/ctx.js?v=5cea5cd9';
+import { NOISE, ATMOSPHERE } from '../shaders/common.js?v=5cea5cd9';
 
 export const SKY_UNIFORMS = ['uSunDir', 'uSunColor', 'uSkyZenith', 'uSkyMid', 'uSkyHorizon', 'uSunHalo', 'uAmbSky', 'uAmbGround', 'uFog', 'uCamPos'];
 

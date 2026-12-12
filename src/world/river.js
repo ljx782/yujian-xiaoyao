@@ -1,10 +1,10 @@
 // The river: a ribbon that follows the valley carved into the terrain, then leaps off the fjord
 // cliff as a waterfall. Water levels are read off the heightfield, so it always sits in its bed.
 import * as THREE from 'three';
-import { U, shared } from '../core/ctx.js';
-import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, SHADOW } from '../shaders/common.js';
-import { SKY_UNIFORMS, CLOUD_LOOKUP } from './sky.js';
-import { makeWaveNormalTexture } from './water.js';
+import { U, shared } from '../core/ctx.js?v=5cea5cd9';
+import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, SHADOW } from '../shaders/common.js?v=5cea5cd9';
+import { SKY_UNIFORMS, CLOUD_LOOKUP } from './sky.js?v=5cea5cd9';
+import { makeWaveNormalTexture } from './water.js?v=5cea5cd9';
 
 const STEP = 1.5;         // metres between ribbon rows
 const DEPTH = 0.55;       // water depth over the middle of the channel

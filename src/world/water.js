@@ -1,9 +1,9 @@
 // Ocean: camera-centred radial grid, Gerstner swell, analytic seabed refraction, shore surf,
 // sky + planar reflections, foam and the rider's wake.
 import * as THREE from 'three';
-import { U, World, shared } from '../core/ctx.js';
-import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, SHADOW } from '../shaders/common.js';
-import { SKY_UNIFORMS, CLOUD_LOOKUP } from './sky.js';
+import { U, World, shared } from '../core/ctx.js?v=5cea5cd9';
+import { NOISE, NOISE_TEX, ATMOSPHERE, CLOUD_SHADOW, TERRAIN_LOOKUP, SHADOW } from '../shaders/common.js?v=5cea5cd9';
+import { SKY_UNIFORMS, CLOUD_LOOKUP } from './sky.js?v=5cea5cd9';
 
 const NW = 8;
 // swell runs toward the south-south-east so it meets the north cliffs head on

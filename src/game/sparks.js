@@ -1,6 +1,6 @@
 // Small one-off bursts for the landing and the trick, thrown into the wind-effects particle pools
 // (fx.sprites: soft dust and additive sparkles; fx.burst: petals).
-import { SPR } from '../fx/particles.js';
+import { SPR } from '../fx/particles.js?v=5cea5cd9';
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const TAU = Math.PI * 2;

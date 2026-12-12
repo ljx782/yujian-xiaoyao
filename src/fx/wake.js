@@ -9,8 +9,8 @@
 //   2. state - vegetation follows that wind with a little lag and springs back; foam is laid,
 //              drifts, frays and fades.
 import * as THREE from 'three';
-import { U } from '../core/ctx.js';
-import { RIBBON_VERT, RIBBON_WIND } from './vortex.js';
+import { U } from '../core/ctx.js?v=5cea5cd9';
+import { RIBBON_VERT, RIBBON_WIND } from './vortex.js?v=5cea5cd9';
 
 const LEAN = 0.105;       // lean per m/s of wind: a 10 m/s gale lays the blades nearly flat
 const FOAM_TAU = 9.0;     // seconds for foam freshness to fall by 1/e (the water shaders age it from this)

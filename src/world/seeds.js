@@ -1,7 +1,7 @@
 // Wind seeds: glowing wisps scattered around the island's best lines. Catching one rings a bell,
 // throws petals and tops up the gust. They give the flying a reason to go low and close.
 import * as THREE from 'three';
-import { U, World, shared } from '../core/ctx.js';
+import { U, World, shared } from '../core/ctx.js?v=5cea5cd9';
 
 function rng(seed) {
   let s = seed >>> 0;
